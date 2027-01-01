@@ -1,0 +1,6 @@
+{
+  "name": "SIM-CKG Puskesmas Kebonagung",
+  "description": "Aplikasi pencatatan kegiatan, agenda, pemetaan wilayah, laporan target & capaian Cek Kesehatan Gratis (CKG), serta manajemen karyawan Puskesmas Kebonagung Pacitan.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

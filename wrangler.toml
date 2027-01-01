@@ -1,0 +1,23 @@
+name = "sim-ckg-kebonagung"
+main = "worker/index.ts"
+compatibility_date = "2026-01-01"
+
+[assets]
+directory = "./dist"
+binding = "ASSETS"
+run_worker_first = ["/api/*"]
+
+# Setelah menjalankan: npx wrangler d1 create sim-ckg-kebonagung
+# Ganti database_id di bawah dengan ID yang diberikan Cloudflare
+[[d1_databases]]
+binding = "DB"
+database_name = "sim-ckg-kebonagung"
+database_id = "GANTI_DENGAN_DATABASE_ID_CLOUDFLARE_D1"
+
+# Simpan secret sensitif melalui CLI (jangan tulis di file ini):
+# npx wrangler secret put SESSION_SECRET
+# npx wrangler secret put SEED_ADMIN_PASSWORD
+# npx wrangler secret put SEED_STAFF_PASSWORD
+[vars]
+SEED_ADMIN_USER = "kebonagung.tu@gmail.com"
+SEED_STAFF_USER = "ckgpkm"
