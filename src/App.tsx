@@ -37,7 +37,7 @@ const NAV_ITEMS: NavItem[] = [
   { id: 'pemetaan', label: 'Pemetaan 12 Desa', icon: MapPin },
   { id: 'laporan', label: 'Laporan & Ekspor', icon: FileBarChart2 },
   { id: 'karyawan', label: 'Data Karyawan', icon: Users, adminOnly: true },
-  { id: 'deploy', label: 'Deploy Worker & D1', icon: CloudUpload, adminOnly: true },
+  { id: 'deploy', label: 'Deploy & Database', icon: CloudUpload, adminOnly: true },
 ];
 
 export default function App() {
