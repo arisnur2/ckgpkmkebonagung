@@ -17,7 +17,9 @@ database_id = "GANTI_DENGAN_DATABASE_ID_CLOUDFLARE_D1"
 # Simpan secret sensitif melalui CLI (jangan tulis di file ini):
 # npx wrangler secret put SESSION_SECRET
 # npx wrangler secret put SEED_ADMIN_PASSWORD
+# npx wrangler secret put SEED_PJ_PASSWORD
 # npx wrangler secret put SEED_STAFF_PASSWORD
 [vars]
 SEED_ADMIN_USER = "kebonagung.tu@gmail.com"
+SEED_PJ_USER = "pjckg"
 SEED_STAFF_USER = "ckgpkm"

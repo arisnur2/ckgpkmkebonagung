@@ -46,24 +46,34 @@ const CONVEX_FILES = [
 
 const CF_STEPS = [
   {
-    title: '1. Buat database Cloudflare D1',
+    title: '1. Login ke akun Cloudflare pilihan Anda (email bebas)',
+    cmd: 'npx wrangler logout && npx wrangler login',
+    note: 'Saat browser terbuka, login menggunakan email Cloudflare yang ingin Anda pakai (tidak harus sama dengan email AI Studio atau GitHub).',
+  },
+  {
+    title: '2. Buat database Cloudflare D1',
     cmd: 'npx wrangler d1 create sim-ckg-kebonagung',
     note: 'Salin nilai database_id hasil perintah ini ke dalam file wrangler.toml.',
   },
   {
-    title: '2. Terapkan skema tabel D1',
+    title: '3. Terapkan skema tabel D1',
     cmd: 'npx wrangler d1 execute sim-ckg-kebonagung --remote --file=./d1/schema.sql',
     note: 'Membuat tabel users, sessions, activities, agendas, dan village_targets.',
   },
   {
-    title: '3. Isi data awal 12 desa wilayah kerja Puskesmas Kebonagung',
+    title: '4. Isi data awal 12 desa wilayah kerja Puskesmas Kebonagung',
     cmd: 'npx wrangler d1 execute sim-ckg-kebonagung --remote --file=./d1/seed.sql',
-    note: 'Mengisi target awal 12 desa serta akun awal sesuai konfigurasi.',
+    note: 'Mengisi target awal 12 desa wilayah kerja UPT Puskesmas Kebonagung.',
   },
   {
-    title: '4. Simpan secret & deploy Worker',
-    cmd: 'npx wrangler secret put SESSION_SECRET && npx wrangler deploy',
-    note: 'Atur SESSION_SECRET, SEED_ADMIN_PASSWORD, SEED_PJ_PASSWORD, dan SEED_STAFF_PASSWORD lewat secret Wrangler sebelum produksi.',
+    title: '5. Simpan secret kredensial 3 peran',
+    cmd: 'npx wrangler secret put SESSION_SECRET && npx wrangler secret put SEED_ADMIN_PASSWORD && npx wrangler secret put SEED_PJ_PASSWORD && npx wrangler secret put SEED_STAFF_PASSWORD',
+    note: 'Password disimpan aman sebagai secret Cloudflare (tidak ditulis di source code maupun wrangler.toml).',
+  },
+  {
+    title: '6. Build tampilan web & deploy Worker',
+    cmd: 'npm run build && npx wrangler deploy',
+    note: 'Atau hubungkan repositori GitHub di Cloudflare Dashboard (Workers & Pages → Connect to Git) menggunakan akun Cloudflare pilihan Anda.',
   },
 ];
 
@@ -72,11 +82,11 @@ const CF_FILES = [
   { path: 'd1/schema.sql', desc: 'Struktur tabel users, sessions, activities, agendas, dan village_targets.' },
   { path: 'd1/seed.sql', desc: 'Data awal target 12 desa wilayah kerja UPT Puskesmas Kebonagung Pacitan.' },
   { path: 'worker/index.ts', desc: 'Endpoint /api/* lengkap menggunakan D1 prepared statements dan enkripsi password.' },
-  { path: 'docs/PANDUAN_DEPLOY_CLOUDFLARE.md', desc: 'Langkah lengkap menghubungkan repository GitHub ke Cloudflare.' },
+  { path: 'docs/PANDUAN_DEPLOY_CLOUDFLARE.md', desc: 'Langkah lengkap menghubungkan repository GitHub ke Cloudflare dengan email pilihan Anda.' },
 ];
 
 export function DeployGuideView() {
-  const [tab, setTab] = useState<GuideTab>('convex');
+  const [tab, setTab] = useState<GuideTab>('cloudflare');
   const [copiedKey, setCopiedKey] = useState<string | null>(null);
 
   const handleCopy = async (text: string, key: string) => {
@@ -100,7 +110,7 @@ export function DeployGuideView() {
           Deploy & Database
         </h1>
         <p className="text-sm text-[#5A6B65] mt-1">
-          Aplikasi mendukung backend <strong>Convex</strong> (rekomendasi, pengganti Cloudflare Worker & D1) serta tetap menyertakan konfigurasi Cloudflare sebagai cadangan. Mode aktif saat ini:{' '}
+          Panduan utama memakai <strong>Cloudflare Worker & D1</strong> (satu platform untuk web & database, bebas memakai akun email Cloudflare lain). Mode aktif saat ini:{' '}
           <span className="font-semibold text-[#0B5447]">
             {convexUrl ? 'Convex' : 'Server Lokal (Preview)'}
           </span>
@@ -111,17 +121,6 @@ export function DeployGuideView() {
       <div className="inline-flex rounded-lg border border-[#DCE4E0] bg-white p-1 gap-1">
         <button
           type="button"
-          onClick={() => setTab('convex')}
-          className={`px-3.5 py-2 rounded-md text-xs font-medium transition-colors cursor-pointer ${
-            tab === 'convex'
-              ? 'bg-[#0F6B5B] text-white'
-              : 'text-[#52635D] hover:bg-[#F4F7F6]'
-          }`}
-        >
-          Convex + Vercel/Netlify (Direkomendasikan)
-        </button>
-        <button
-          type="button"
           onClick={() => setTab('cloudflare')}
           className={`px-3.5 py-2 rounded-md text-xs font-medium transition-colors cursor-pointer ${
             tab === 'cloudflare'
@@ -129,7 +128,18 @@ export function DeployGuideView() {
               : 'text-[#52635D] hover:bg-[#F4F7F6]'
           }`}
         >
-          Cloudflare Worker & D1 (Cadangan)
+          Cloudflare Worker & D1 (Pilihan Utama)
+        </button>
+        <button
+          type="button"
+          onClick={() => setTab('convex')}
+          className={`px-3.5 py-2 rounded-md text-xs font-medium transition-colors cursor-pointer ${
+            tab === 'convex'
+              ? 'bg-[#0F6B5B] text-white'
+              : 'text-[#52635D] hover:bg-[#F4F7F6]'
+          }`}
+        >
+          Convex + Vercel/Netlify (Alternatif)
         </button>
       </div>
 

@@ -2,6 +2,8 @@
 
 Repositori ini sudah siap pakai untuk dihubungkan dari **GitHub** ke **Cloudflare Workers** dengan database **Cloudflare D1**.
 
+> **Catatan Akun Email:** Akun Cloudflare sepenuhnya terpisah dari akun AI Studio maupun GitHub. Anda bebas mendaftar atau login ke **dash.cloudflare.com** menggunakan email lain (misalnya email resmi Puskesmas).
+
 ## 1. Push ke GitHub
 1. Hubungkan proyek ini ke repositori GitHub Anda.
 2. Pastikan file berikut ikut ter-push:
@@ -11,10 +13,14 @@ Repositori ini sudah siap pakai untuk dihubungkan dari **GitHub** ke **Cloudflar
    - `worker/index.ts`
    - `src/` dan `package.json`
 
-## 2. Buat & Inisialisasi Cloudflare D1
-Jalankan perintah berikut dari terminal lokal (setelah `npm install` dan `npx wrangler login`):
+## 2. Login ke Akun Cloudflare Pilihan Anda & Inisialisasi D1
+Jalankan perintah berikut dari terminal lokal setelah `npm install`:
 
 ```bash
+# 0. Login ke akun Cloudflare memakai email pilihan Anda
+npx wrangler logout
+npx wrangler login
+
 # 1. Buat database D1
 npx wrangler d1 create sim-ckg-kebonagung
 
